@@ -235,7 +235,7 @@ em{font-family:Georgia,serif;font-weight:400}
 .pergola-preview__scene img,.pergola-preview__scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pergola-preview__scene:not([data-renderer="webgl"]) [data-pergola-webgl],
 .pergola-preview__scene[data-renderer="webgl"] [data-pergola-canvas]{display:none}
-.pergola-preview__label{position:absolute;top:12px;left:12px;padding:4px 8px;border-radius:3px;background:#fbfcf5f2;color:#26392d;font-size:.75rem;font-weight:650}
+.pergola-preview__label{position:absolute;bottom:12px;left:12px;padding:4px 8px;border-radius:3px;background:#fbfcf5f2;color:#26392d;font-size:.75rem;font-weight:650}
 .pergola-preview__caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 24px;background:#f3f6ef;border-bottom:1px solid #d5dece;font-size:.875rem;color:#4b5a46}
 .pergola-preview__caption strong{color:var(--ink);font-size:1rem;white-space:nowrap}
 .no-js-note{padding:15px;border:1px solid var(--accent);font-size:.85rem;margin-bottom:20px}

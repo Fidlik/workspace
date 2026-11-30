@@ -1,18 +1,4 @@
-import { camera, pergolaGeometry, roofHeight, roofTop, sceneWidth as width, sceneHeight as height } from './pergola-geometry.mjs';
-const sinYaw = Math.sin(camera.yaw);
-const cosYaw = Math.cos(camera.yaw);
-const sinPitch = Math.sin(camera.pitch);
-const cosPitch = Math.cos(camera.pitch);
-
-function project([x, y, z]) {
-  const side = x * cosYaw - z * sinYaw;
-  const up = y - camera.elevation;
-  const forward = camera.distance - x * sinYaw - z * cosYaw;
-  const depth = forward * cosPitch - up * sinPitch;
-  const vertical = up * cosPitch + forward * sinPitch;
-  return [width * 0.50 + camera.focal * side / depth, height * 0.54 - camera.focal * vertical / depth, depth];
-}
-
+import { camera, pergolaGeometry, project, roofHeight, roofTop, sceneWidth as width, sceneHeight as height } from './pergola-geometry.mjs';
 function polygon(context, points, fill) {
   context.beginPath();
   for (const [index, [x, y]] of points.entries()) {

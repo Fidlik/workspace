@@ -84,18 +84,14 @@ export function createPergolaScene(canvas) {
   }
 
   const uniforms = Object.fromEntries([
-    'resolution', 'eye', 'right', 'up', 'forward', 'focal', 'pitch', 'coverHeight',
+    'resolution', 'imageCenter', 'eye', 'right', 'forward', 'focal', 'pitch', 'coverHeight',
     'cover', 'roofed', 'coat', 'centers', 'halves', 'count',
   ].map(name => [name, gl.getUniformLocation(program, name)]));
-  const sinYaw = Math.sin(camera.yaw);
-  const cosYaw = Math.cos(camera.yaw);
-  const sinPitch = Math.sin(camera.pitch);
-  const cosPitch = Math.cos(camera.pitch);
   gl.useProgram(program);
-  gl.uniform3f(uniforms.eye, camera.distance * sinYaw, camera.elevation, camera.distance * cosYaw);
-  gl.uniform3f(uniforms.right, cosYaw, 0, -sinYaw);
-  gl.uniform3f(uniforms.up, -sinYaw * sinPitch, cosPitch, -cosYaw * sinPitch);
-  gl.uniform3f(uniforms.forward, -sinYaw * cosPitch, -sinPitch, -cosYaw * cosPitch);
+  gl.uniform2f(uniforms.imageCenter, camera.center[0] / sceneWidth, camera.center[1] / sceneHeight);
+  gl.uniform3fv(uniforms.eye, camera.eye);
+  gl.uniform3fv(uniforms.right, camera.right);
+  gl.uniform3fv(uniforms.forward, camera.forward);
   gl.uniform1f(uniforms.focal, camera.focal / sceneHeight);
   gl.uniform1f(uniforms.pitch, roofPitch);
   gl.uniform1f(uniforms.coverHeight, roofTop(0) + 0.027);

@@ -5,9 +5,9 @@ const int maxParts = MAX_PARTS;
 const vec3 sunlight = vec3(-0.73, 1.0, -0.26);
 
 uniform vec2 resolution;
+uniform vec2 imageCenter;
 uniform vec3 eye;
 uniform vec3 right;
-uniform vec3 up;
 uniform vec3 forward;
 uniform float focal;
 uniform float pitch;
@@ -202,8 +202,8 @@ vec4 over(vec4 layer, vec4 below) {
 
 void main() {
   vec2 uv = vec2(gl_FragCoord.x / resolution.x, 1.0 - gl_FragCoord.y / resolution.y);
-  vec2 view = vec2((uv.x - 0.50) * resolution.x / resolution.y, 0.54 - uv.y) / focal;
-  vec3 direction = normalize(forward + view.x * right + view.y * up);
+  vec2 view = vec2((uv.x - imageCenter.x) * resolution.x / resolution.y, imageCenter.y - uv.y) / focal;
+  vec3 direction = normalize(forward + view.x * right + vec3(0.0, view.y, 0.0));
 
   vec3 slopedEye = roofSpace(eye);
   vec3 slopedDirection = roofSpace(direction);
