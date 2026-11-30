@@ -1,6 +1,4 @@
-const width = 1080;
-const height = 720;
-const camera = { yaw: 0.55, distance: 9.8, elevation: 1.74, pitch: 0.071, focal: 1030 };
+import { camera, pergolaGeometry, roofHeight, roofTop, sceneWidth as width, sceneHeight as height } from './pergola-geometry.mjs';
 const sinYaw = Math.sin(camera.yaw);
 const cosYaw = Math.cos(camera.yaw);
 const sinPitch = Math.sin(camera.pitch);
@@ -126,14 +124,7 @@ function paintShadows(context, profiles, posts, roofCorners) {
 export function renderPergola(canvas, { size, color, hasRoof }) {
   const context = canvas.getContext('2d');
   if (!context) return;
-  const [span, depth] = size.split('x').map(value => Number(value) / 1000);
-  const left = -span / 2;
-  const right = span / 2;
-  const back = -depth / 2;
-  const front = depth / 2;
-  const roofHeight = z => 2.58 + z * 0.045;
-  const roofTop = z => roofHeight(z) + 0.075;
-  const posts = [[left, back], [right, back], [left, front], [right, front]];
+  const { span, depth, back, front, roof, posts, bays, bayWidth } = pergolaGeometry(size);
   const frame = [];
   const columnWidth = 0.112;
 
@@ -144,12 +135,7 @@ export function renderPergola(canvas, { size, color, hasRoof }) {
   for (const z of [back, front]) {
     frame.push(profile(0, z, span + columnWidth, 0.117, roofHeight(z) - 0.175, roofHeight(z), color));
   }
-  const roofLeft = left - 0.066;
-  const roofRight = right + 0.066;
-  const roofBack = back - 0.09;
-  const roofFront = front + 0.09;
-  const bays = Math.ceil(span / 0.81);
-  const bayWidth = (roofRight - roofLeft) / bays;
+  const { left: roofLeft, right: roofRight, back: roofBack, front: roofFront } = roof;
   const faces = [];
   for (let bay = 0; bay <= bays; bay++) {
     const x = roofLeft + bay * bayWidth;

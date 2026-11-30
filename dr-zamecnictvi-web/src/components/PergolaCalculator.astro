@@ -20,9 +20,10 @@ const rows=[['structure','Ocelová konstrukce'],['roofing','Střešní krytina']
     </div>
     <div class="pergola-calculator__aside">
       <figure class="pergola-preview" data-pergola-preview hidden>
-        <div class="pergola-preview__scene">
+        <div class="pergola-preview__scene" role="img" aria-label="Ilustrační vizualizace pergoly" data-pergola-scene>
           <img src="/images/pergola-terrace.webp" alt="" width="1080" height="720" loading="lazy" decoding="async" />
-          <canvas width="1080" height="720" role="img" aria-label="Ilustrační vizualizace pergoly" data-pergola-canvas></canvas>
+          <canvas width="1080" height="720" aria-hidden="true" data-pergola-canvas></canvas>
+          <canvas width="1080" height="720" aria-hidden="true" data-pergola-webgl></canvas>
           <span class="pergola-preview__label">Ilustrační vizualizace</span>
         </div>
         <figcaption class="pergola-preview__caption">
@@ -54,18 +55,70 @@ const rows=[['structure','Ocelová konstrukce'],['roofing','Střešní krytina']
   if (root) {
     const preview = root.querySelector<HTMLElement>('[data-pergola-preview]')!;
     const canvas = root.querySelector<HTMLCanvasElement>('[data-pergola-canvas]')!;
+    const scene = root.querySelector<HTMLElement>('[data-pergola-scene]')!;
+    const webgl = root.querySelector<HTMLCanvasElement>('[data-pergola-webgl]')!;
+    type PreviewOptions = Parameters<typeof renderPergola>[1];
     let lastPreview = '';
+    let options: PreviewOptions;
+    let drawScene: ((options: PreviewOptions) => boolean) | null = null;
+    let attempt = 0;
+    let queued = false;
+
+    const drawPreview = () => {
+      if (!options) return;
+      const rendered = drawScene?.(options) ?? false;
+      if (!rendered) renderPergola(canvas, options);
+      scene.dataset.renderer = rendered ? 'webgl' : 'canvas';
+    };
+
+    const loadScene = async () => {
+      const currentAttempt = ++attempt;
+      try {
+        const { createPergolaScene } = await import('../lib/pergola-scene.mjs');
+        if (currentAttempt !== attempt) return;
+        drawScene = createPergolaScene(webgl);
+      } catch {
+        drawScene = null;
+      }
+      drawPreview();
+    };
+
+    webgl.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      attempt++;
+      drawScene = null;
+      drawPreview();
+    });
+    webgl.addEventListener('webglcontextrestored', loadScene);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void loadScene();
+      }, { rootMargin: '220px' });
+      observer.observe(scene);
+    } else {
+      void loadScene();
+    }
+
     const updatePreview = (result: ReturnType<typeof calculate>, hasRoof: boolean) => {
       const key = `${result.size.id}:${result.color.id}:${hasRoof}`;
-      if (key === lastPreview || !canvas.getContext('2d')) return;
-      renderPergola(canvas, { size: result.size.id, color: result.color.swatch, hasRoof });
+      if (key === lastPreview) return;
+      options = { size: result.size.id, color: result.color.swatch, hasRoof };
       lastPreview = key;
       const roof = hasRoof ? 'Polykarbonát' : 'Bez krytiny';
       preview.querySelector('[data-preview-size]')!.textContent = result.size.label;
       preview.querySelector('[data-preview-color]')!.textContent = result.color.ral;
       preview.querySelector('[data-preview-roof]')!.textContent = roof;
-      canvas.setAttribute('aria-label', `Ilustrační vizualizace pergoly ${result.size.label}, ${result.color.label}, ${roof.toLowerCase()}`);
+      scene.setAttribute('aria-label', `Ilustrační vizualizace pergoly ${result.size.label}, ${result.color.label}, ${roof.toLowerCase()}`);
       preview.hidden = false;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        drawPreview();
+      });
     };
     const initial = parseSelection(new URLSearchParams(location.search));
     for (const key of Object.keys(defaults)) for (const input of root.querySelectorAll<HTMLInputElement>(`input[name="${key}"]`)) input.checked=input.value===initial[key];
