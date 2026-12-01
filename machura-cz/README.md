@@ -18,4 +18,4 @@ Není potřeba build, npm, Node.js, PHP ani databáze. Web funguje také otevře
 
 Texty: `dist/index.html`. Vzhled a mobilní rozložení: `dist/styles.css`. Ilustrační fotografie vytvořené AI: `dist/assets/`. Nejde o fotografie skutečné dílny nebo konkrétní realizace firmy.
 
-Na šířce do 760 px jsou panely pod sebou. Animace respektují nastavení omezeného pohybu. Web nepoužívá cookies, analytiku ani formuláře.
+Rozcestník má dvě stejně široké poloviny i na mobilu: FLEXWEL vlevo, IT vpravo. Na užších displejích jsou fotky pod textem uvnitř každé poloviny. Animace respektují nastavení omezeného pohybu. Web nepoužívá cookies, analytiku ani formuláře.
