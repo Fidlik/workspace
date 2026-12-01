@@ -4,11 +4,12 @@ const target = window.MACHURA_CONFIG?.itUrl?.trim();
 if (target) {
   try {
     const url = new URL(target);
-    if (url.protocol === "https:" || url.protocol === "http:") {
-      const link = document.getElementById("it-link");
+    if (["https:", "http:"].includes(url.protocol)) {
+      const link = document.createElement("a");
+      link.className = "cta";
       link.href = url.href;
-      link.removeAttribute("aria-disabled");
-      document.getElementById("it-status").textContent = url.hostname;
+      link.textContent = "IT služby";
+      document.getElementById("it-status").replaceWith(link);
     }
-  } catch { /* Při neplatné adrese zůstane bezpečně stav Připravujeme. */ }
+  } catch { /* Bez platné adresy se zobrazí jen text „IT web připravujeme“. */ }
 }

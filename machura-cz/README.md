@@ -11,7 +11,7 @@ Není potřeba build, npm, Node.js, PHP ani databáze. Web funguje také otevře
 ## Cílové odkazy
 
 - FLEXWEL je nastavený na `https://www.flexwel.cz/` v `dist/index.html`.
-- IT adresu doplňte v `dist/config.js` do `itUrl`, například `itUrl: "https://vas-it-web.cz/"`. Po doplnění bude klikatelná celá pravá polovina. Dokud je hodnota prázdná, zůstává neaktivní s textem „Připravujeme“. Nejde o nefunkční odkaz na `#`.
+- IT adresu doplňte v `dist/config.js` do `itUrl`, například `itUrl: "https://vas-it-web.cz/"`. Po doplnění bude klikatelná celá pravá polovina. Dokud je hodnota prázdná, zobrazuje se pouze text „IT web připravujeme“, bez tlačítka.
 - Levá polovina je klikatelná celá. Oba odkazy po nastavení fungují i klávesnicí.
 
 ## Úpravy
