@@ -26,12 +26,12 @@ h1, h2, p { margin: 0 }
 .company { color: #ffae67; border-left: 1px solid currentColor; padding-left: .65rem; font-size: .82em; letter-spacing: .12em }
 h2 { font-size: clamp(2.5rem, 5.2vw, 6.25rem); letter-spacing: -.055em; line-height: .98; overflow-wrap: break-word }
 .services { margin: 1rem 0 1.6rem; font: 400 clamp(1rem, 1.35vw, 1.4rem)/1.45 var(--sans); max-width: 39ch }
+.services p + p { margin-top: .65em }
 .cta { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .8rem 1.35rem; background: #ac4700; color: white; text-decoration: none; font: 650 1rem/1.3 var(--sans); border-radius: 3px }
 .cta::after { content: ''; position: absolute; inset: 0 }
 .cta:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 .panel:has(.cta:focus-visible) { outline: 4px solid #fb982f; outline-offset: -5px }
 .panel--it .cta { background: #183f5d }
-.status { font: 600 .9375rem/1.4 var(--sans); color: #344a5b; border-left: 2px solid #778f9e; padding-left: .65rem }
 footer { text-align: center; font: 400 .8125rem/1.5 var(--sans); color: #495562; padding: .875rem }
 @media (hover: hover) { .panel:has(.cta):hover .panel__image { transform: scale(1.025) } .panel:has(.cta):hover .cta { text-decoration: underline; text-underline-offset: .22em } }
 /* Keep the family directory split down the middle, including on phones. */
@@ -55,7 +55,6 @@ footer { text-align: center; font: 400 .8125rem/1.5 var(--sans); color: #495562;
   h2 { font-size: clamp(1.4rem, 5.3vw, 2.5rem); line-height: 1.06; letter-spacing: -.045em }
   .services { margin: .85rem 0 1.1rem; line-height: 1.4; max-width: 28ch; hyphens: auto }
   .cta { padding: .7rem clamp(.4rem, 1.4vw, .8rem); max-width: 100%; font-size: .9375rem; text-align: center }
-  .status { padding-left: .5rem; font-size: .9375rem }
 }
 @media (prefers-reduced-motion: reduce) { .panel__image { transition: none } .panel:has(.cta):hover .panel__image { transform: none } }
 @media (forced-colors: active) { .panel__image { display: none } .cta { border: 2px solid LinkText } }

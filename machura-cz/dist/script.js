@@ -9,7 +9,7 @@ if (target) {
       link.className = "cta";
       link.href = url.href;
       link.textContent = "IT služby";
-      document.getElementById("it-status").replaceWith(link);
+      document.getElementById("it-content").append(link);
     }
-  } catch { /* Bez platné adresy se zobrazí jen text „IT web připravujeme“. */ }
+  } catch { /* Bez platné adresy panel zůstane bez odkazu. */ }
 }
